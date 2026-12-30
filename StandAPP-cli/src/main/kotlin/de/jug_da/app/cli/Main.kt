@@ -68,7 +68,8 @@ internal fun run(args: Array<String>): Int {
     // stdout carries only the result. Library banners, model-load chatter and
     // [STAGE/...] lines go to stderr for the whole run: System.out is diverted
     // and the real stream is kept for streamed tokens and the final emit.
-    val streamTokens = cli.format == OutputFormat.MD && cli.output == null
+    // The REST backend returns the whole reply at once, so its output is printed at the end.
+    val streamTokens = cli.format == OutputFormat.MD && cli.output == null && backend == LLMBackendType.SKAINET
     val realOut = System.out
     System.setOut(PrintStream(java.io.FileOutputStream(java.io.FileDescriptor.err), true))
     val tokenSink: (String) -> Unit = if (streamTokens) { token -> realOut.print(token); realOut.flush() } else { _ -> }
