@@ -8,7 +8,7 @@ import sk.ainet.apps.llm.OptimizedLLMMode
 import sk.ainet.apps.llm.OptimizedLLMRuntime
 import sk.ainet.apps.llm.Tokenizer
 import sk.ainet.apps.llm.tokenizer.TokenizerFactory
-import sk.ainet.context.DirectCpuExecutionContext
+import sk.ainet.context.CpuExecutionContext
 import sk.ainet.context.schedule.Schedule
 import sk.ainet.exec.schedule.CoroutineSchedule
 import sk.ainet.io.JvmRandomAccessSource
@@ -89,7 +89,7 @@ class LocalModel private constructor(
             val tensorFactory = MemorySegmentTensorDataFactory()
             val schedule = ScheduleSettings.scheduleFromEnv()
             val kvCacheKind = ScheduleSettings.kvCacheKindFromEnv()
-            val ctx = DirectCpuExecutionContext(tensorDataFactory = tensorFactory, schedule = schedule)
+            val ctx = CpuExecutionContext(tensorDataFactory = tensorFactory, schedule = schedule)
             val loader = DecoderGgufWeightLoader(
                 randomAccessProvider = { JvmRandomAccessSource.open(path.toString()) },
                 acceptedArchitectures = spec.family.acceptedArchitectures,

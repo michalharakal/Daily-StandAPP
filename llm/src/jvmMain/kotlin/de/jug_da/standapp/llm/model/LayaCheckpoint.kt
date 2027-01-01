@@ -2,7 +2,7 @@ package de.jug_da.standapp.llm.model
 
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
-import sk.ainet.context.DirectCpuExecutionContext
+import sk.ainet.context.CpuExecutionContext
 import sk.ainet.lang.tensor.data.MemorySegmentTensorDataFactory
 import sk.ainet.lang.types.FP32
 import sk.ainet.models.laya.LayaAgent
@@ -92,7 +92,7 @@ object LayaCheckpointLoader {
         withContext(Dispatchers.Default) {
             KernelSetup.ensureInstalled(log)
             val started = System.nanoTime()
-            val ctx = DirectCpuExecutionContext(
+            val ctx = CpuExecutionContext(
                 tensorDataFactory = MemorySegmentTensorDataFactory(),
                 schedule = ScheduleSettings.scheduleFromEnv(),
             )
