@@ -211,12 +211,12 @@ quadrantChart
 |Dependency |Version |Risk Level |Notes
 
 |SKaiNET core
-|0.70.0
+|1.0.0-beta01
 |Medium
 |Active development, pre-1.0 API; BOM-managed (`sk.ainet:skainet-bom`)
 
 |SKaiNET-transformers
-|0.70.0
+|0.71.0
 |Medium
 |Pre-1.0; supplies loaders, chat templates, `AgentLoop`, Qwen/Llama networks (`sk.ainet.transformers:skainet-transformers-bom`)
 
